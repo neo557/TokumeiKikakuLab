@@ -1,0 +1,101 @@
+﻿@page
+@model TokumeiKikakuLab.Pages.IndexModel
+@{
+    ViewData["Title"] = "企画一覧";
+}
+
+<div class="page-header">
+    <div>
+        <h1>匿名企画ラボ</h1>
+        <p class="subtitle">
+            匿名で提案し、議論を通じて企画を育てる。
+        </p>
+    </div>
+
+    <a class="button-primary" href="#new-proposal">
+        ＋ 企画を提案する
+    </a>
+</div>
+
+<section class="proposal-section">
+    <h2>企画一覧</h2>
+    <p class="section-description">
+        社内のアイデアを見つけ、意見を交わし、
+        より良い企画へ発展させましょう。
+    </p>
+
+    <div class="proposal-list">
+        @if (Model.Proposals.Count == 0)
+        {
+            <div class="empty-state">
+                <h3>まだ企画がありません</h3>
+                <p>最初のアイデアを投稿してみましょう。</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var proposal in Model.Proposals)
+            {
+                <article class="proposal-card">
+                    <div class="proposal-meta">
+                        <span class="status">
+                            @proposal.Status
+                        </span>
+                        <span class="proposal-category">
+                            @proposal.Category
+                        </span>
+                    </div>
+
+                    <h3>@proposal.Title</h3>
+                    <p class="proposal-summary">
+                        @proposal.Summary
+                    </p>
+
+                    <div class="proposal-footer">
+                        <span>賛同 @proposal.EndorsementCount</span>
+                        <span>コメント @proposal.CommentCount</span>
+                    </div>
+
+                    <p class="proposal-date">
+                        投稿日：@proposal.CreatedAt.ToString("yyyy/MM/dd HH:mm")
+                    </p>
+                </article>
+            }
+        }
+    </div>
+</section>
+
+<section class="new-proposal" id="new-proposal">
+    <h2>企画を提案する</h2>
+    <p class="section-description">
+        まだ曖昧なアイデアでも、提案の出発点にできます。
+    </p>
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Title">企画名</label>
+            <input asp-for="Title"
+                   maxlength="100"
+                   placeholder="例：会議資料の作成を効率化する" />
+            <span asp-validation-for="Title"
+                  class="validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Summary">企画の概要</label>
+            <textarea asp-for="Summary"
+                      rows="4"
+                      maxlength="2000"
+                      placeholder="解決したい問題や、思いついたアイデアを書いてください。"></textarea>
+            <span asp-validation-for="Summary"
+                  class="validation-error"></span>
+        </div>
+
+        <button class="button-primary" type="submit">
+            企画を投稿する
+        </button>
+    </form>
+</section>
